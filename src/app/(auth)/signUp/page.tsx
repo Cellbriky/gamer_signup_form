@@ -1,11 +1,11 @@
 import React from 'react'
 
-const SignUp = () => {
+const signUp = () => {
   return (
     <div>
-      fdfdfdfdfgfgfggf
+      fdfdfdfdfdfdf
     </div>
   )
 }
 
-export default SignUp
+export default signUp

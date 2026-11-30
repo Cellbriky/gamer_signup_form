@@ -1,6 +1,6 @@
+"use client";
 import React from 'react'
-"use client"
-const signUp = () => {
+const Signup = () => {
   return (
     <div>
       
@@ -8,4 +8,4 @@ const signUp = () => {
   )
 }
 
-export default signUp
+export default Signup

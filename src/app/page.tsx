@@ -1,9 +1,5 @@
-import Image from "next/image";
-import SignUp from './(auth)/signUp/page'
+import { redirect } from "next/navigation";
+
 export default function Home() {
-  return (
-    <>
-      <SignUp />
-    </>
-  );
+  redirect("/signUp");
 }
