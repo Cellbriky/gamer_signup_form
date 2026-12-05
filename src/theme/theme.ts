@@ -1,17 +1,19 @@
 "use client";
 
-import "./origin"; // 🌟 Side-effect import to register your external types
-import { createTheme, CSSObject } from "@mui/material/styles";
+import "./origin";
+import { createTheme, type ThemeOptions } from "@mui/material/styles";
 import { breakpoints } from "./tokens/primitive/breakpoints";
+import { fontFamilies } from "./tokens/primitive/typographic";
 import { typographyTokens } from "./tokens/semantic/typography";
 import { surfaceTokens } from "./tokens/semantic/surface";
 
-const fontFamilies = {
-  heading: "var(--font-orbitron)",
-  body: "var(--font-jetbrains)",
-} as const;
+type TypographyVariantStyle = Exclude<
+  NonNullable<ThemeOptions["typography"]>,
+  (...args: never[]) => unknown
+>["h1"];
 
 type TypographyTokenInput = {
+  fontFamily?: string;
   fontSize: string | number | Record<string, string | number>;
   fontWeight: number;
   lineHeight: string | number;
@@ -19,12 +21,12 @@ type TypographyTokenInput = {
   textTransform?: string;
 };
 
-/* Convert semantic typographic tokens into fluid responsive media queries */
+/* Convert semantic typographic tokens into sorted responsive media queries */
 function createResponsiveTypography(
   token: TypographyTokenInput,
-  fontFamily: string,
-): CSSObject {
-  const { fontSize, ...styles } = token;
+  fallbackFontFamily: string,
+): NonNullable<TypographyVariantStyle> {
+  const { fontSize, fontFamily, ...styles } = token;
 
   const responsiveFontSize: Record<string, string | number> =
     typeof fontSize === "object" ? fontSize : { xs: fontSize };
@@ -36,30 +38,35 @@ function createResponsiveTypography(
         (Object.values(fontSize)[0] as string | number)
       : fontSize;
 
-  const responsiveStyles: CSSObject = {
-    fontFamily,
+  const responsiveStyles: Record<string, unknown> = {
+    fontFamily: fontFamily ?? fallbackFontFamily,
     fontSize: baseFontSize,
     ...styles,
   };
 
-  Object.entries(responsiveFontSize).forEach(([breakpointKey, size]) => {
-    let cleanKey = breakpointKey;
-    if (cleanKey === "mobile") cleanKey = "xs";
-    if (cleanKey === "tablet") cleanKey = "md";
-    if (cleanKey === "desktop") cleanKey = "lg";
+  const resolvedBreakpoints = Object.entries(responsiveFontSize)
+    .map(([key, size]) => {
+      const cleanKey =
+        key === "mobile"
+          ? "xs"
+          : key === "tablet"
+            ? "md"
+            : key === "desktop"
+              ? "lg"
+              : key;
+      const minWidth = breakpoints[cleanKey as keyof typeof breakpoints];
+      return { cleanKey, minWidth, size };
+    })
+    .filter((item) => item.cleanKey !== "xs" && item.minWidth !== undefined)
+    .sort((a, b) => a.minWidth - b.minWidth);
 
-    if (cleanKey === "xs") return;
+  for (const { minWidth, size } of resolvedBreakpoints) {
+    responsiveStyles[`@media (min-width: ${minWidth}px)`] = {
+      fontSize: size,
+    };
+  }
 
-    const breakpointValue = breakpoints[cleanKey as keyof typeof breakpoints];
-
-    if (breakpointValue !== undefined) {
-      responsiveStyles[`@media (min-width: ${breakpointValue}px)`] = {
-        fontSize: size,
-      };
-    }
-  });
-
-  return responsiveStyles;
+  return responsiveStyles as NonNullable<TypographyVariantStyle>;
 }
 
 /**
@@ -97,23 +104,40 @@ export const theme = createTheme({
     overlay: surfaceTokens.overlay,
   },
   typography: {
-    fontFamily: fontFamilies.body,
+    fontFamily: fontFamilies.jetbrains,
     displayXL: createResponsiveTypography(
       typographyTokens.displayXL,
-      fontFamilies.heading,
+      fontFamilies.orbitron,
     ),
     display: createResponsiveTypography(
       typographyTokens.display,
-      fontFamilies.heading,
+      fontFamilies.orbitron,
     ),
+    h1: createResponsiveTypography(typographyTokens.h1, fontFamilies.orbitron),
+    h2: createResponsiveTypography(typographyTokens.h2, fontFamilies.orbitron),
+    h3: createResponsiveTypography(typographyTokens.h3, fontFamilies.jetbrains),
+    h4: createResponsiveTypography(typographyTokens.h4, fontFamilies.jetbrains),
+    h5: createResponsiveTypography(typographyTokens.h5, fontFamilies.jetbrains),
+    h6: createResponsiveTypography(typographyTokens.h6, fontFamilies.jetbrains),
     bodyLarge: createResponsiveTypography(
       typographyTokens.bodyLarge,
-      fontFamilies.body,
+      fontFamilies.jetbrains,
     ),
-    body: createResponsiveTypography(typographyTokens.body, fontFamilies.body),
+    body: createResponsiveTypography(
+      typographyTokens.body,
+      fontFamilies.jetbrains,
+    ),
     bodySmall: createResponsiveTypography(
       typographyTokens.bodySmall,
-      fontFamilies.body,
+      fontFamilies.jetbrains,
+    ),
+    caption: createResponsiveTypography(
+      typographyTokens.caption,
+      fontFamilies.jetbrains,
+    ),
+    overline: createResponsiveTypography(
+      typographyTokens.overline,
+      fontFamilies.jetbrains,
     ),
   },
 });
