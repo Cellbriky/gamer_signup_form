@@ -101,6 +101,7 @@ export const theme = createTheme({
       main: surfaceTokens.feedback.warning,
     },
     divider: surfaceTokens.border.subtle,
+    border: surfaceTokens.border, // Now properly accessible via theme.palette.border
     overlay: surfaceTokens.overlay,
   },
   typography: {
@@ -141,5 +142,3 @@ export const theme = createTheme({
     ),
   },
 });
-
-export default theme;

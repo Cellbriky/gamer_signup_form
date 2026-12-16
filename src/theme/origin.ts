@@ -6,9 +6,11 @@ import { surfaceTokens } from "./tokens/semantic/surface";
 declare module "@mui/material/styles" {
   // Config layout interface extensions
   interface Palette {
+    border: typeof surfaceTokens.border;
     overlay: typeof surfaceTokens.overlay;
   }
   interface PaletteOptions {
+    border?: typeof surfaceTokens.border;
     overlay?: typeof surfaceTokens.overlay;
   }
   interface TypeText {

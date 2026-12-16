@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import {
   StyledForm,
@@ -21,8 +23,10 @@ export function Form({ children, className, ...props }: FormProps) {
 
 export interface FormFieldProps {
   label?: string;
-  htmlFor?: string;
+  htmlFor: string;
   error?: string;
+  helperText?: string;
+  required?: boolean;
   children: React.ReactNode;
   className?: string;
 }
@@ -31,14 +35,49 @@ export function FormField({
   label,
   htmlFor,
   error,
+  helperText,
+  required = false,
   children,
   className,
 }: FormFieldProps) {
+  const generatedId = React.useId();
+
+  const errorId = `${generatedId}-error`;
+  const helperId = `${generatedId}-helper`;
+
+  const describedBy =
+    [helperText ? helperId : undefined, error ? errorId : undefined]
+      .filter(Boolean)
+      .join(" ") || undefined;
+
+const field = React.isValidElement<
+  React.HTMLAttributes<HTMLElement> & { required?: boolean }
+>(children)
+  ? React.cloneElement(children, {
+      id: htmlFor,
+      required,
+      "aria-invalid": Boolean(error),
+      "aria-describedby": describedBy,
+    })
+  : children;
   return (
     <StyledFieldWrapper className={className}>
-      {label && <StyledLabel htmlFor={htmlFor}>{label}</StyledLabel>}
-      {children}
-      {error && <StyledErrorText role="alert">{error}</StyledErrorText>}
+      {label && (~
+        <StyledLabel htmlFor={htmlFor}>
+          {label}
+          {required && <span aria-hidden="true"> *</span>}
+        </StyledLabel>
+      )}
+
+      {field}
+
+      {helperText && !error && <span id={helperId}>{helperText}</span>}
+
+      {error && (
+        <StyledErrorText id={errorId} role="alert">
+          {error}
+        </StyledErrorText>
+      )}
     </StyledFieldWrapper>
   );
 }

@@ -1,57 +1,38 @@
 /**
  * Primitive Color Tokens
- *
- * Source: Front-end Style Guide
- *
- * All color values are preserved in their
- * original HSL format.
+ * Base color palette derived from Neoncore UI hex values.
  */
-
-export const colors = {
-  neutral: {
-    950: "hsl(214 37% 4%)",
-    900: "hsl(210 39% 7%)",
-    800: "hsl(211 30% 13%)",
-    700: "hsl(211 22% 24%)",
-    600: "hsl(210 18% 42%)",
-    500: "hsl(211 14% 50%)",
-    400: "hsl(211 13% 55%)",
-    300: "hsl(211 18% 68%)",
-    100: "hsl(208 49% 92%)",
-    50: "hsl(204 60% 97%)",
+export const primitiveColor = {
+  obsidian: {
+    950: "#080B0F", // canvas, brand.primaryText
+    900: "#0A0E14", // background.input
+    850: "#0E1319", // background.card
+    800: "#111720", // background.inputHover
+    700: "#1E2733", // border.subtle
+    600: "#232D3B", // border.card
+    500: "#252F3D", // status.neutralTrack
   },
-
+  slate: {
+    500: "#5A6575", // text.muted
+    300: "#9AA5B4", // text.secondary
+    50: "#F3F6F9", // text.primary
+  },
   lime: {
-    500: "hsl(77 90% 59%)",
-    700: "hsl(77 67% 39%)",
+    400: "#C4F82A", // brand.primary, border.accentCorner, border.focus, text.accent, status.success
+    300: "#D4FF4D", // brand.primaryHover
   },
-
-  red: {
-    400: "hsl(4 100% 74%)",
+  coral: {
+    500: "#D96B66", // border.error
+    400: "#E06C65", // status.error
   },
-
-  amber: {
-    400: "hsl(40 100% 65%)",
-  },
-
-  navy: {
-    950: "hsl(214 60% 2%)",
-  },
-
-  transparent: {
-    limeAlpha60: "hsl(77 90% 59% / 0.6)",
-    limeAlpha40: "hsl(77 90% 59% / 0.4)",
-    navyAlpha80: "hsl(214 60% 2% / 0.8)",
-    navyAlpha60: "hsl(214 60% 2% / 0.6)",
+  base: {
+    transparent: "transparent",
+    current: "currentColor",
   },
 } as const;
 
-/**
- * Color Token Types
- */
-
-export type ColorFamily = keyof typeof colors;
-
-export type ColorToken = {
-  [Family in ColorFamily]: keyof (typeof colors)[Family];
-}[ColorFamily];
+export type PrimitiveColor = typeof primitiveColor;
+export type ObsidianToken = keyof typeof primitiveColor.obsidian;
+export type SlateToken = keyof typeof primitiveColor.slate;
+export type LimeToken = keyof typeof primitiveColor.lime;
+export type CoralToken = keyof typeof primitiveColor.coral;
