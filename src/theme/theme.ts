@@ -77,6 +77,19 @@ export const theme = createTheme({
   breakpoints: {
     values: breakpoints,
   },
+  components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        body: {
+          backgroundImage: 'url("pattern-backdrop.svg")', // Path from your public folder or external URL
+          backgroundSize: "cover",
+          backgroundPosition: "left ",
+          backgroundRepeat: "no-repeat",
+         // backgroundAttachment: "fixed", // Optional: keeps image fixed while scrolling
+        },
+      },
+    },
+  },
   palette: {
     mode: "dark",
     background: {

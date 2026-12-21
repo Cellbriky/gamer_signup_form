@@ -10,9 +10,9 @@ const  SignUp=()=> {
   return (
     <div>
       <nav>
-        {isMobile && <button>Open Mobile Menu</button>}
+        {isMobile && <Typography variant="h1">Open Mobile Menu CALLSING</Typography>}
 
-        {isDesktop && <span>Desktop Feature</span>}
+        {isDesktop && <Typography variant="h1">Desktop Feature</Typography>}
       </nav>
       <Form>
         <FormField label="Username" htmlFor="username">

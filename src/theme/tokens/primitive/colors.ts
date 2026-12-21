@@ -4,11 +4,11 @@
  */
 export const primitiveColor = {
   obsidian: {
-    950: "#080B0F", // Page canvas, primary CTA button text, checked checkbox checkmark
+    950: "#070A0F", // Page canvas, primary CTA button text, checked checkbox checkmark
     900: "#0A0E14", // Default & valid input field background
-    850: "#0E1319", // Form & confirmation card container background
+    850: "#0B121A", // Form & confirmation card container background
     800: "#111720", // Input hover / elevated surface
-    700: "#1E2733", // Subtle dividers, default & valid input/checkbox borders
+    700: "#626B74", // Subtle dividers, default & valid input/checkbox borders
     600: "#232D3B", // Card border, input hover border
     500: "#252F3D", // Inactive password strength segments, disabled icons
   },

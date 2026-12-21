@@ -1,4 +1,4 @@
-import { colors } from "../tokens/primitive/colors";
+import { primitiveColor } from "../tokens/primitive/colors";
 import { spacing } from "../tokens/primitive/spacing";
 import { radius } from "../tokens/primitive/radius";
 import { shadows } from "../tokens/primitive/shadow";
@@ -16,8 +16,8 @@ export const formTokens = {
       md: spacing[6],
       lg: spacing[8],
     },
-    background: colors.neutral[900],
-    border: `${borderWidths.thin} ${borderStyles.solid} ${colors.neutral[800]}`,
+    background: primitiveColor.obsidian[850],
+    border: `${borderWidths.thin} ${borderStyles.solid} ${primitiveColor.obsidian[600]}`,
     radius: radius.xl,
     shadow: shadows.md,
   },
@@ -33,7 +33,7 @@ export const formTokens = {
       xs: 1.3,
       md: 1.27,
     },
-    color: colors.neutral[50],
+    color: primitiveColor.slate[50],
     marginBottom: spacing[2],
   },
 
@@ -42,7 +42,7 @@ export const formTokens = {
     fontSize: "0.875rem",
     fontWeight: 400,
     lineHeight: 1.6,
-    color: colors.neutral[300],
+    color: primitiveColor.slate[300],
     marginBottom: spacing[6],
   },
 
@@ -65,13 +65,13 @@ export const formTokens = {
   // Form validation
   validation: {
     error: {
-      color: colors.red[400],
+      color: primitiveColor.coral[400],
       fontSize: "0.75rem",
       lineHeight: 1.5,
       marginTop: spacing[1],
     },
     success: {
-      color: colors.lime[500],
+      color: primitiveColor.lime[400],
       fontSize: "0.75rem",
       lineHeight: 1.5,
       marginTop: spacing[1],
@@ -91,7 +91,7 @@ export const formTokens = {
   divider: {
     width: "100%",
     height: borderWidths.thin,
-    background: colors.neutral[800],
+    background: primitiveColor.obsidian[700],
     marginY: spacing[6],
   },
 
@@ -100,7 +100,7 @@ export const formTokens = {
     marginTop: spacing[6],
     fontSize: "0.875rem",
     lineHeight: 1.5,
-    color: colors.neutral[300],
+    color: primitiveColor.slate[300],
   },
 } as const;
 

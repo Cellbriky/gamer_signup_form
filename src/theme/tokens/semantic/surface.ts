@@ -6,12 +6,12 @@ import { primitiveColor } from "../primitive/colors";
  */
 export const surfaceTokens = {
   background: {
-    page: primitiveColor.obsidian[950], // #080B0F - Outer page canvas
-    form: primitiveColor.obsidian[850], // #0E1319 - Form & confirmation card container ("// HANDSHAKE COMPLETE")
+    page: primitiveColor.obsidian[950], // #080B0F - Outer page canvas #06090E
+    form: primitiveColor.obsidian[850], // #0B121A #0E1319 - Form & confirmation card container ("// HANDSHAKE COMPLETE")
     input: primitiveColor.obsidian[900], // #0A0E14 - Recessed default & valid input surface
     inputHover: primitiveColor.obsidian[800], // #111720 - Input hover & elevated surface
     inputError: primitiveColor.coral[950], // #1A1216 - Invalid input & error checkbox fill
-    accentSubtle: primitiveColor.lime[950], // #141D14 - Hexagonal status badge fill & success surface tint
+    accentSubtle: primitiveColor.lime[950], // #D9FF59 #141D14 - Hexagonal status badge fill & success surface tint
   },
 
   text: {
@@ -43,7 +43,7 @@ export const surfaceTokens = {
 
   border: {
     subtle: primitiveColor.obsidian[700], // #1E2733 - Horizontal divider rules, default & valid input/checkbox borders
-    card: primitiveColor.obsidian[600], // #232D3B - Outer form & confirmation card border, input hover border
+    card: primitiveColor.obsidian[600], // #232D3B #636A72 - Outer form & confirmation card border, input hover border
     accentCorner: primitiveColor.lime[400], // #C4F82A - L-shaped corner brackets & hexagonal status badge outline
     focus: primitiveColor.lime[400], // #C4F82A - Active focus border
     error: primitiveColor.coral[500], // #D96B66 - Invalid input & error checkbox border
