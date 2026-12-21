@@ -1,21 +1,38 @@
 import "@mui/material/styles";
 import "@mui/material/Typography";
 import type { CSSObject } from "@mui/material/styles";
-import { surfaceTokens } from "./tokens/semantic/surface";
+import { surfaceTokens, type SurfaceTokens } from "./tokens/semantic/surface";
 
 declare module "@mui/material/styles" {
   // Config layout interface extensions
   interface Palette {
     border: typeof surfaceTokens.border;
     overlay: typeof surfaceTokens.overlay;
+    feedback: typeof surfaceTokens.feedback;
+    surface: SurfaceTokens;
   }
+
   interface PaletteOptions {
     border?: typeof surfaceTokens.border;
     overlay?: typeof surfaceTokens.overlay;
+    feedback?: typeof surfaceTokens.feedback;
+    surface?: SurfaceTokens;
   }
+
+  interface TypeBackground {
+    input: string;
+    inputHover: string;
+    inputError: string;
+    accentSubtle: string;
+  }
+
   interface TypeText {
     hero: string;
     button: string;
+    muted: string;
+    accent: string;
+    success: string;
+    error: string;
   }
 
   // Typography engine schema modifications
@@ -26,6 +43,7 @@ declare module "@mui/material/styles" {
     body: CSSObject;
     bodySmall: CSSObject;
   }
+
   interface TypographyVariantsOptions {
     displayXL?: CSSObject;
     display?: CSSObject;
@@ -33,6 +51,7 @@ declare module "@mui/material/styles" {
     body?: CSSObject;
     bodySmall?: CSSObject;
   }
+
   interface Typography {
     displayXL: CSSObject;
     display: CSSObject;

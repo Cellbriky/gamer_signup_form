@@ -4,27 +4,46 @@
  */
 export const primitiveColor = {
   obsidian: {
-    950: "#080B0F", // canvas, brand.primaryText
-    900: "#0A0E14", // background.input
-    850: "#0E1319", // background.card
-    800: "#111720", // background.inputHover
-    700: "#1E2733", // border.subtle
-    600: "#232D3B", // border.card
-    500: "#252F3D", // status.neutralTrack
+    950: "#080B0F", // Page canvas, primary CTA button text, checked checkbox checkmark
+    900: "#0A0E14", // Default & valid input field background
+    850: "#0E1319", // Form & confirmation card container background
+    800: "#111720", // Input hover / elevated surface
+    700: "#1E2733", // Subtle dividers, default & valid input/checkbox borders
+    600: "#232D3B", // Card border, input hover border
+    500: "#252F3D", // Inactive password strength segments, disabled icons
   },
+
   slate: {
-    500: "#5A6575", // text.muted
-    300: "#9AA5B4", // text.secondary
-    50: "#F3F6F9", // text.primary
+    500: "#5A6575", // Placeholders, helper text, muted captions ("0/5 READY", "ALL REQUIRED")
+    300: "#9AA5B4", // Field labels, secondary body copy ("Operator ... provisioned. Your account is ready."), password eye icon
+    50: "#F3F6F9", // Main headings ("// JOIN THE NEXUS", "// HANDSHAKE COMPLETE"), typed input values, header Operator ID
   },
+
   lime: {
-    400: "#C4F82A", // brand.primary, border.accentCorner, border.focus, text.accent, status.success
-    300: "#D4FF4D", // brand.primaryHover
+    950: "#141D14", // Hexagonal status badge fill ("// HANDSHAKE COMPLETE"), subtle success surface tint
+    500: "#9ECE1A", // Pressed / active button state
+    400: "#C4F82A", // Primary brand CTA, hex badge border & checkmark, "PROVISIONED" status, inline callsign highlight, corner brackets, "//", ">", links
+    300: "#D4FF4D", // Primary CTA hover state
   },
+
+  amber: {
+    400: "#F5A623", // Medium password strength & warning states
+  },
+
   coral: {
-    500: "#D96B66", // border.error
-    400: "#E06C65", // status.error
+    950: "#1A1216", // Invalid input & error checkbox subtle background fill
+    500: "#D96B66", // Invalid input border, invalid checkbox border
+    400: "#E06C65", // Error validation text, warning triangle icon, "WEAK" strength bar & label
   },
+
+  transparent: {
+    obsidianAlpha80: "rgba(8, 11, 15, 0.8)", // Modal / overlay backdrop
+    obsidianAlpha60: "rgba(8, 11, 15, 0.6)", // Subtle surface overlay
+    limeAlpha40: "rgba(196, 248, 42, 0.4)", // Input focus ring & accent glow
+    limeAlpha15: "rgba(196, 248, 42, 0.15)", // Subtle neon tint / hover fill
+    coralAlpha15: "rgba(224, 108, 101, 0.15)", // Error focus ring / subtle danger tint
+  },
+
   base: {
     transparent: "transparent",
     current: "currentColor",
@@ -35,4 +54,6 @@ export type PrimitiveColor = typeof primitiveColor;
 export type ObsidianToken = keyof typeof primitiveColor.obsidian;
 export type SlateToken = keyof typeof primitiveColor.slate;
 export type LimeToken = keyof typeof primitiveColor.lime;
+export type AmberToken = keyof typeof primitiveColor.amber;
 export type CoralToken = keyof typeof primitiveColor.coral;
+export type TransparentToken = keyof typeof primitiveColor.transparent;

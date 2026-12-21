@@ -62,7 +62,7 @@ const field = React.isValidElement<
   : children;
   return (
     <StyledFieldWrapper className={className}>
-      {label && (~
+      {label && (
         <StyledLabel htmlFor={htmlFor}>
           {label}
           {required && <span aria-hidden="true"> *</span>}

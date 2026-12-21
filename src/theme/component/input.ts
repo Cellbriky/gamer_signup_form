@@ -38,17 +38,22 @@ export const inputTokens = {
 
   colors: {
     background: primitiveColor.obsidian[900],
+    backgroundHover: primitiveColor.obsidian[800],
+    backgroundError: primitiveColor.coral[950],
     foreground: primitiveColor.slate[50],
     placeholder: primitiveColor.slate[500],
+    icon: primitiveColor.slate[300],
+    iconSuccess: primitiveColor.lime[400],
+    iconError: primitiveColor.coral[400],
 
     border: primitiveColor.obsidian[700],
     borderHover: primitiveColor.obsidian[600],
 
     focus: primitiveColor.lime[400],
-    error: primitiveColor.coral[400],
+    error: primitiveColor.coral[500],
     success: primitiveColor.lime[400],
 
-    disabledBackground: primitiveColor.obsidian[800],
+    disabledBackground: primitiveColor.obsidian[850],
     disabledForeground: primitiveColor.slate[500],
   },
 
@@ -57,6 +62,7 @@ export const inputTokens = {
     fontWeight: 500,
     lineHeight: "1.375rem",
     color: primitiveColor.slate[300],
+    accentColor: primitiveColor.lime[400],
     gap: spacing[2],
   },
 
@@ -76,25 +82,35 @@ export const inputTokens = {
 
   states: {
     default: {
+      background: primitiveColor.obsidian[900],
       borderColor: primitiveColor.obsidian[700],
     },
 
     hover: {
+      background: primitiveColor.obsidian[800],
       borderColor: primitiveColor.obsidian[600],
     },
 
     focus: {
       borderColor: primitiveColor.lime[400],
-      outline: `${borderWidths.medium} solid rgba(196, 248, 42, 0.40)`,
+      outline: `${borderWidths.medium} solid ${primitiveColor.transparent.limeAlpha40}`,
       outlineOffset: "0px",
     },
 
+    valid: {
+      background: primitiveColor.obsidian[900],
+      borderColor: primitiveColor.obsidian[700],
+    },
+
     error: {
+      background: primitiveColor.coral[950],
       borderColor: primitiveColor.coral[500],
+      outline: `${borderWidths.medium} solid ${primitiveColor.transparent.coralAlpha15}`,
+      outlineOffset: "0px",
     },
 
     disabled: {
-      background: primitiveColor.obsidian[800],
+      background: primitiveColor.obsidian[850],
       color: primitiveColor.slate[500],
       cursor: "not-allowed",
       opacity: 0.6,
@@ -105,6 +121,19 @@ export const inputTokens = {
     size: fixedDimensions.iconMedium,
     radius: radius.xs,
     borderWidth: borderWidths.thin,
+    unchecked: {
+      background: primitiveColor.obsidian[900],
+      borderColor: primitiveColor.obsidian[700],
+    },
+    checked: {
+      background: primitiveColor.lime[400],
+      borderColor: primitiveColor.lime[400],
+      checkmarkColor: primitiveColor.obsidian[950],
+    },
+    error: {
+      background: primitiveColor.coral[950],
+      borderColor: primitiveColor.coral[500],
+    },
   },
 
   radio: {

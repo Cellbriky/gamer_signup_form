@@ -14,7 +14,7 @@ export interface InputProps extends Omit<
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ size = "md", hasError, "aria-invalid": ariaInvalid, ...props }, ref) => {
+  ({ size = "xs", hasError, "aria-invalid": ariaInvalid, ...props }, ref) => {
     const isInvalid = Boolean(
       hasError || ariaInvalid === true || ariaInvalid === "true",
     );

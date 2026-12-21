@@ -18,7 +18,7 @@ const  SignUp=()=> {
         <FormField label="Username" htmlFor="username">
           <Input name="username" placeholder="Enter your username" />
         </FormField>
-        <FormField label="> CALLSIGN" htmlFor="email">  
+        <FormField label="CALLSIGN" htmlFor="email">  
           <Input name="email" placeholder="you@gmail.com" />
         </FormField>
       </Form>

@@ -12,15 +12,7 @@ export const StyledForm = styled("form")(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   gap: theme.spacing(2.5),
-  width: "100%",
-  boxSizing: "border-box",
-
-  /* Semantic Surface & Typography */
-  backgroundColor: theme.palette.background.paper,
-  border: `${inputTokens.shape.borderWidth} solid ${theme.palette.divider}`,
-  padding: theme.spacing(3),
   fontFamily: theme.typography.fontFamily,
-  color: theme.palette.text.primary,
 }));
 
 export const StyledFieldWrapper = styled("div")({
@@ -30,37 +22,37 @@ export const StyledFieldWrapper = styled("div")({
 });
 
 export const StyledLabel = styled("label")(({ theme }) => ({
-  ...theme.typography.overline,
   fontFamily: theme.typography.fontFamily,
-  color: theme.palette.text.primary,
+  fontSize: "0.75rem", // Matches compact uppercase terminal label
+  fontWeight: 600,
+  lineHeight: inputTokens.label.lineHeight,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  color: inputTokens.colors.placeholder, // Muted grey label text from design
   marginBottom: inputTokens.label.gap,
   display: "inline-flex",
   alignItems: "center",
   gap: "0.35rem",
 
-  /* Terminal '>' prefix */
-  "&::before": {
-    content: '">"',
-    color: theme.palette.text.secondary,
-    fontWeight: 700,
-  },
 
-  /* Required asterisk */
+
   "& span[aria-hidden='true']": {
-    color: theme.palette.primary.main,
+    color: inputTokens.states.focus.borderColor,
   },
 }));
 
 export const StyledHelperText = styled("span")(({ theme }) => ({
-  ...theme.typography.caption,
   fontFamily: theme.typography.fontFamily,
-  color: theme.palette.text.secondary,
+  fontSize: inputTokens.helperText.fontSize,
+  lineHeight: inputTokens.helperText.lineHeight,
+  color: inputTokens.helperText.color,
   marginTop: inputTokens.helperText.marginTop,
 }));
 
 export const StyledErrorText = styled("span")(({ theme }) => ({
-  ...theme.typography.caption,
   fontFamily: theme.typography.fontFamily,
+  fontSize: inputTokens.errorText.fontSize,
+  lineHeight: inputTokens.errorText.lineHeight,
   color: theme.palette.error.main,
   marginTop: inputTokens.errorText.marginTop,
 }));
@@ -75,46 +67,50 @@ export const StyledInput = styled("input", {
   height: inputTokens.dimensions.height[sizeVariant],
   padding: `${inputTokens.dimensions.padding.vertical} ${inputTokens.dimensions.padding.horizontal}`,
 
-  /* Semantic Typography */
-  ...theme.typography.body,
+  /* Typography */
   fontFamily: theme.typography.fontFamily,
+  fontSize: inputTokens.typography.fontSize,
+  fontWeight: inputTokens.typography.fontWeight,
+  lineHeight: inputTokens.typography.lineHeight,
 
-  /* Shape & Semantic Surface Colors */
+  /* Shape & Base Colors (Sharp 0px corners matching Neoncore UI) */
   borderRadius: 0,
   border: `${inputTokens.shape.borderWidth} solid ${
-    hasError ? theme.palette.error.main : theme.palette.divider
+    hasError
+      ? inputTokens.states.error.borderColor
+      : inputTokens.states.default.borderColor
   }`,
-  backgroundColor: theme.palette.background.default,
-  color: theme.palette.text.hero,
-  caretColor: theme.palette.primary.main,
+  backgroundColor: inputTokens.colors.background,
+  color: inputTokens.colors.foreground,
+  caretColor: inputTokens.states.focus.borderColor,
 
   transition: inputTokens.transition,
 
   "&::placeholder": {
-    color: theme.palette.text.secondary,
+    color: inputTokens.colors.placeholder,
     opacity: 1,
   },
 
-  /* Hover State (Single consolidated rule) */
+  /* Hover State */
   "&:hover:not(:disabled):not(:focus)": {
     borderColor: hasError
-      ? theme.palette.error.main
-      : theme.palette.border.subtle,
+      ? inputTokens.states.error.borderColor
+      : inputTokens.states.hover.borderColor,
   },
 
-  /* Focus State (Crisp lime border, zero outline/shadow) */
+  /* Focus State (Crisp lime border, zero outline/shadow)  */
   "&:focus, &:focus-visible": {
     outline: "none",
     boxShadow: "none",
     borderColor: hasError
-      ? theme.palette.error.main
-      : theme.palette.primary.main,
+      ? inputTokens.states.error.borderColor
+      : inputTokens.states.focus.borderColor,
   },
 
   /* Disabled State */
   "&:disabled": {
     backgroundColor: inputTokens.states.disabled.background,
-    color: theme.palette.text.secondary,
+    color: inputTokens.states.disabled.color,
     cursor: inputTokens.states.disabled.cursor,
     opacity: inputTokens.states.disabled.opacity,
   },

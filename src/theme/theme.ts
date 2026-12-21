@@ -78,31 +78,55 @@ export const theme = createTheme({
     values: breakpoints,
   },
   palette: {
+    mode: "dark",
     background: {
       default: surfaceTokens.background.page,
       paper: surfaceTokens.background.form,
+      input: surfaceTokens.background.input,
+      inputHover: surfaceTokens.background.inputHover,
+      inputError: surfaceTokens.background.inputError,
+      accentSubtle: surfaceTokens.background.accentSubtle,
     },
     text: {
       primary: surfaceTokens.text.primary,
       secondary: surfaceTokens.text.secondary,
+      disabled: surfaceTokens.text.muted,
       hero: surfaceTokens.text.hero,
       button: surfaceTokens.text.button,
+      muted: surfaceTokens.text.muted,
+      accent: surfaceTokens.text.accent,
+      success: surfaceTokens.text.success,
+      error: surfaceTokens.text.error,
     },
     primary: {
       main: surfaceTokens.interactive.primary,
+      light: surfaceTokens.interactive.primaryHover,
+      dark: surfaceTokens.interactive.primaryActive,
+      contrastText: surfaceTokens.text.button,
     },
     secondary: {
       main: surfaceTokens.interactive.secondary,
+      contrastText: surfaceTokens.text.primary,
+    },
+    success: {
+      main: surfaceTokens.feedback.success,
+      dark: surfaceTokens.feedback.successSurface,
+      contrastText: surfaceTokens.text.button,
     },
     error: {
       main: surfaceTokens.feedback.error,
+      dark: surfaceTokens.feedback.errorSurface,
+      contrastText: surfaceTokens.text.primary,
     },
     warning: {
       main: surfaceTokens.feedback.warning,
+      contrastText: surfaceTokens.text.button,
     },
     divider: surfaceTokens.border.subtle,
-    border: surfaceTokens.border, // Now properly accessible via theme.palette.border
+    border: surfaceTokens.border,
     overlay: surfaceTokens.overlay,
+    feedback: surfaceTokens.feedback,
+    surface: surfaceTokens,
   },
   typography: {
     fontFamily: fontFamilies.jetbrains,

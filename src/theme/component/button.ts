@@ -1,4 +1,4 @@
-import { colors } from "../tokens/primitive/colors";
+import { primitiveColor } from "../tokens/primitive/colors";
 import { spacing } from "../tokens/primitive/spacing";
 import { radius } from "../tokens/primitive/radius";
 import { shadows } from "../tokens/primitive/shadow";
@@ -81,72 +81,72 @@ export const buttonTokens = {
   // Button variants
   variants: {
     primary: {
-      background: colors.lime[500],
-      color: colors.neutral[950],
-      border: "transparent",
+      background: primitiveColor.lime[400],
+      color: primitiveColor.obsidian[950],
+      border: primitiveColor.base.transparent,
 
       hover: {
-        background: colors.lime[700],
+        background: primitiveColor.lime[300],
       },
 
       active: {
-        background: colors.lime[700],
+        background: primitiveColor.lime[500],
       },
     },
 
     secondary: {
-      background: colors.neutral[800],
-      color: colors.neutral[50],
-      border: `${borderWidths.thin} ${borderStyles.solid} ${colors.neutral[700]}`,
+      background: primitiveColor.obsidian[800],
+      color: primitiveColor.slate[50],
+      border: `${borderWidths.thin} ${borderStyles.solid} ${primitiveColor.obsidian[700]}`,
 
       hover: {
-        background: colors.neutral[700],
+        background: primitiveColor.obsidian[700],
       },
 
       active: {
-        background: colors.neutral[800],
+        background: primitiveColor.obsidian[800],
       },
     },
 
     outlined: {
-      background: "transparent",
-      color: colors.lime[500],
-      border: `${borderWidths.thin} ${borderStyles.solid} ${colors.lime[500]}`,
+      background: primitiveColor.base.transparent,
+      color: primitiveColor.lime[400],
+      border: `${borderWidths.thin} ${borderStyles.solid} ${primitiveColor.lime[400]}`,
 
       hover: {
-        background: colors.transparent.limeAlpha40,
+        background: primitiveColor.transparent.limeAlpha15,
       },
 
       active: {
-        background: colors.transparent.limeAlpha60,
+        background: primitiveColor.transparent.limeAlpha40,
       },
     },
 
     ghost: {
-      background: "transparent",
-      color: colors.neutral[100],
-      border: "transparent",
+      background: primitiveColor.base.transparent,
+      color: primitiveColor.slate[300],
+      border: primitiveColor.base.transparent,
 
       hover: {
-        background: colors.neutral[800],
+        background: primitiveColor.obsidian[800],
       },
 
       active: {
-        background: colors.neutral[700],
+        background: primitiveColor.obsidian[700],
       },
     },
 
     danger: {
-      background: colors.red[400],
-      color: colors.neutral[950],
-      border: "transparent",
+      background: primitiveColor.coral[400],
+      color: primitiveColor.obsidian[950],
+      border: primitiveColor.base.transparent,
 
       hover: {
-        background: colors.red[400],
+        background: primitiveColor.coral[500],
       },
 
       active: {
-        background: colors.red[400],
+        background: primitiveColor.coral[500],
       },
     },
   },
@@ -159,7 +159,7 @@ export const buttonTokens = {
     },
 
     focus: {
-      outline: `${borderWidths.medium} solid ${colors.lime[500]}`,
+      outline: `${borderWidths.medium} solid ${primitiveColor.lime[400]}`,
       outlineOffset: "2px",
     },
 
