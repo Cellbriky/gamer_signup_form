@@ -6,6 +6,7 @@ import {
   StyledFieldWrapper,
   StyledLabel,
   StyledErrorText,
+  StyledHelperText,
 } from "./styles";
 
 export interface FormProps extends React.FormHTMLAttributes<HTMLFormElement> {
@@ -50,16 +51,17 @@ export function FormField({
       .filter(Boolean)
       .join(" ") || undefined;
 
-const field = React.isValidElement<
-  React.HTMLAttributes<HTMLElement> & { required?: boolean }
->(children)
-  ? React.cloneElement(children, {
-      id: htmlFor,
-      required,
-      "aria-invalid": Boolean(error),
-      "aria-describedby": describedBy,
-    })
-  : children;
+  const field = React.isValidElement<
+    React.HTMLAttributes<HTMLElement> & { required?: boolean }
+  >(children)
+    ? React.cloneElement(children, {
+        id: htmlFor,
+        required,
+        "aria-invalid": Boolean(error),
+        "aria-describedby": describedBy,
+      })
+    : children;
+
   return (
     <StyledFieldWrapper className={className}>
       {label && (
@@ -71,7 +73,9 @@ const field = React.isValidElement<
 
       {field}
 
-      {helperText && !error && <span id={helperId}>{helperText}</span>}
+      {helperText && !error && (
+        <StyledHelperText id={helperId}>{helperText}</StyledHelperText>
+      )}
 
       {error && (
         <StyledErrorText id={errorId} role="alert">

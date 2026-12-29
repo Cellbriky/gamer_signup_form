@@ -2,9 +2,18 @@ import "@mui/material/styles";
 import "@mui/material/Typography";
 import type { CSSObject } from "@mui/material/styles";
 import { surfaceTokens, type SurfaceTokens } from "./tokens/semantic/surface";
+import { layoutTokens } from "./tokens/semantic/layout";
 
 declare module "@mui/material/styles" {
   // Config layout interface extensions
+  interface Theme {
+    layout: typeof layoutTokens;
+  }
+
+  interface ThemeOptions {
+    layout?: typeof layoutTokens;
+  }
+
   interface Palette {
     border: typeof surfaceTokens.border;
     overlay: typeof surfaceTokens.overlay;

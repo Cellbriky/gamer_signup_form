@@ -5,17 +5,16 @@
 export const primitiveColor = {
   obsidian: {
     950: "#070A0F", // Page canvas, primary CTA button text, checked checkbox checkmark
-    900: "#0A0E14", // Default & valid input field background
+    900: "#0B0E11", // Default & valid input field background
     850: "#0B121A", // Form & confirmation card container background
     800: "#111720", // Input hover / elevated surface
-    700: "#626B74", // Subtle dividers, default & valid input/checkbox borders
+    700: "#626A74", // Subtle dividers, default & valid input/checkbox borders
     600: "#232D3B", // Card border, input hover border
     500: "#252F3D", // Inactive password strength segments, disabled icons
   },
-
   slate: {
-    500: "#5A6575", // Placeholders, helper text, muted captions ("0/5 READY", "ALL REQUIRED")
-    300: "#9AA5B4", // Field labels, secondary body copy ("Operator ... provisioned. Your account is ready."), password eye icon
+    500: "#78828E", // Placeholders, helper text, muted captions ("0/5 READY", "ALL REQUIRED")
+    300: "#C5CED8", // Field labels, secondary body copy ("Operator ... provisioned. Your account is ready."), password eye icon
     50: "#F3F6F9", // Main headings ("// JOIN THE NEXUS", "// HANDSHAKE COMPLETE"), typed input values, header Operator ID
   },
 
@@ -25,7 +24,7 @@ export const primitiveColor = {
     400: "#C4F82A", // Primary brand CTA, hex badge border & checkmark, "PROVISIONED" status, inline callsign highlight, corner brackets, "//", ">", links
     300: "#D4FF4D", // Primary CTA hover state
   },
-
+  //
   amber: {
     400: "#F5A623", // Medium password strength & warning states
   },

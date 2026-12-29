@@ -6,7 +6,8 @@ import { breakpoints } from "./tokens/primitive/breakpoints";
 import { fontFamilies } from "./tokens/primitive/typographic";
 import { typographyTokens } from "./tokens/semantic/typography";
 import { surfaceTokens } from "./tokens/semantic/surface";
-
+import { pagePadding } from "./tokens/semantic/layout";
+import {layoutTokens} from "./tokens/semantic/layout";
 type TypographyVariantStyle = Exclude<
   NonNullable<ThemeOptions["typography"]>,
   (...args: never[]) => unknown
@@ -44,6 +45,72 @@ function createResponsiveTypography(
     ...styles,
   };
 
+  type ResponsiveLayoutValue = string | number;
+
+  type ResponsiveLayoutToken = Partial<
+    Record<keyof typeof breakpoints, ResponsiveLayoutValue>
+  >;
+
+  type LayoutTokenInput = {
+    [key: string]:
+      | ResponsiveLayoutValue
+      | ResponsiveLayoutToken
+      | Record<string, ResponsiveLayoutValue>;
+  };
+
+  /**
+   * Convert semantic layout tokens into responsive media queries.
+   */
+  function createResponsiveLayout(
+    tokens: LayoutTokenInput,
+  ): Record<string, unknown> {
+    const responsiveLayout: Record<string, unknown> = {};
+
+    for (const [property, value] of Object.entries(tokens)) {
+      if (typeof value !== "object" || value === null) {
+        responsiveLayout[property] = value;
+        continue;
+      }
+
+      const baseValue =
+        value.xs ??
+        (value as Record<string, ResponsiveLayoutValue>).mobile ??
+        Object.values(value)[0];
+
+      if (baseValue !== undefined) {
+        responsiveLayout[property] = baseValue;
+      }
+
+      const resolvedBreakpoints = Object.entries(value)
+        .map(([key, layoutValue]) => {
+          const cleanKey =
+            key === "mobile"
+              ? "xs"
+              : key === "tablet"
+                ? "md"
+                : key === "desktop"
+                  ? "lg"
+                  : key;
+
+          const minWidth = breakpoints[cleanKey as keyof typeof breakpoints];
+
+          return { cleanKey, minWidth, value: layoutValue };
+        })
+        .filter((item) => item.cleanKey !== "xs" && item.minWidth !== undefined)
+        .sort((a, b) => a.minWidth - b.minWidth);
+
+      for (const { minWidth, value: layoutValue } of resolvedBreakpoints) {
+        responsiveLayout[`@media (min-width: ${minWidth}px)`] = {
+          ...(responsiveLayout[`@media (min-width: ${minWidth}px)`] as
+            | Record<string, unknown>
+            | undefined),
+          [property]: layoutValue,
+        };
+      }
+    }
+
+    return responsiveLayout;
+  }
   const resolvedBreakpoints = Object.entries(responsiveFontSize)
     .map(([key, size]) => {
       const cleanKey =
@@ -77,6 +144,7 @@ export const theme = createTheme({
   breakpoints: {
     values: breakpoints,
   },
+  layout: layoutTokens,
   components: {
     MuiCssBaseline: {
       styleOverrides: {
@@ -85,7 +153,7 @@ export const theme = createTheme({
           backgroundSize: "cover",
           backgroundPosition: "left ",
           backgroundRepeat: "no-repeat",
-         // backgroundAttachment: "fixed", // Optional: keeps image fixed while scrolling
+          // backgroundAttachment: "fixed", // Optional: keeps image fixed while scrolling
         },
       },
     },

@@ -21,25 +21,7 @@ export const StyledFieldWrapper = styled("div")({
   width: "100%",
 });
 
-export const StyledLabel = styled("label")(({ theme }) => ({
-  fontFamily: theme.typography.fontFamily,
-  fontSize: "0.75rem", // Matches compact uppercase terminal label
-  fontWeight: 600,
-  lineHeight: inputTokens.label.lineHeight,
-  letterSpacing: "0.08em",
-  textTransform: "uppercase",
-  color: inputTokens.colors.placeholder, // Muted grey label text from design
-  marginBottom: inputTokens.label.gap,
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "0.35rem",
 
-
-
-  "& span[aria-hidden='true']": {
-    color: inputTokens.states.focus.borderColor,
-  },
-}));
 
 export const StyledHelperText = styled("span")(({ theme }) => ({
   fontFamily: theme.typography.fontFamily,
@@ -66,6 +48,7 @@ export const StyledInput = styled("input", {
   /* Dimensions */
   height: inputTokens.dimensions.height[sizeVariant],
   padding: `${inputTokens.dimensions.padding.vertical} ${inputTokens.dimensions.padding.horizontal}`,
+  paddingRight: "3rem",
 
   /* Typography */
   fontFamily: theme.typography.fontFamily,
@@ -73,13 +56,14 @@ export const StyledInput = styled("input", {
   fontWeight: inputTokens.typography.fontWeight,
   lineHeight: inputTokens.typography.lineHeight,
 
-  /* Shape & Base Colors (Sharp 0px corners matching Neoncore UI) */
+  /* Shape & Base Colors */
   borderRadius: 0,
   border: `${inputTokens.shape.borderWidth} solid ${
     hasError
       ? inputTokens.states.error.borderColor
       : inputTokens.states.default.borderColor
   }`,
+  outline: "none",
   backgroundColor: inputTokens.colors.background,
   color: inputTokens.colors.foreground,
   caretColor: inputTokens.states.focus.borderColor,
@@ -91,6 +75,21 @@ export const StyledInput = styled("input", {
     opacity: 1,
   },
 
+  /* Hide browser's native password reveal controls */
+  "&::-ms-reveal": {
+    display: "none",
+  },
+
+  "&::-ms-clear": {
+    display: "none",
+  },
+
+  "&::-webkit-credentials-auto-fill-button": {
+    visibility: "hidden",
+    display: "none !important",
+    pointerEvents: "none",
+  },
+
   /* Hover State */
   "&:hover:not(:disabled):not(:focus)": {
     borderColor: hasError
@@ -98,7 +97,7 @@ export const StyledInput = styled("input", {
       : inputTokens.states.hover.borderColor,
   },
 
-  /* Focus State (Crisp lime border, zero outline/shadow)  */
+  /* Focus State */
   "&:focus, &:focus-visible": {
     outline: "none",
     boxShadow: "none",
@@ -115,3 +114,48 @@ export const StyledInput = styled("input", {
     opacity: inputTokens.states.disabled.opacity,
   },
 }));
+
+/* Input Wrapper */
+export const InputWrapper = styled("div")({
+  position: "relative",
+  display: "flex",
+  alignItems: "center",
+  width: "100%",
+});
+
+/* Input Icon Button */
+export const InputIconButton = styled("button")({
+  position: "absolute",
+  right: "1rem",
+  top: "50%",
+  transform: "translateY(-50%)",
+
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+
+  padding: 0,
+  border: "none",
+  outline: "none",
+  backgroundColor: "transparent",
+
+  cursor: "pointer",
+  color: "inherit",
+
+  "& img, & svg": {
+    display: "block",
+    width: "1.25rem",
+    height: "1.25rem",
+  },
+
+  "&:focus-visible": {
+    outline: "2px solid",
+    outlineColor: inputTokens.states.focus.borderColor,
+    outlineOffset: "3px",
+  },
+
+  "&:disabled": {
+    cursor: "not-allowed",
+    opacity: 0.5,
+  },
+});
