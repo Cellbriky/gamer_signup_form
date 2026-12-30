@@ -17,7 +17,6 @@ export const primitiveColor = {
     300: "#C5CED8", // Field labels, secondary body copy ("Operator ... provisioned. Your account is ready."), password eye icon
     50: "#F3F6F9", // Main headings ("// JOIN THE NEXUS", "// HANDSHAKE COMPLETE"), typed input values, header Operator ID
   },
-
   lime: {
     950: "#141D14", // Hexagonal status badge fill ("// HANDSHAKE COMPLETE"), subtle success surface tint
     500: "#9ECE1A", // Pressed / active button state

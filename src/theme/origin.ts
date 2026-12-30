@@ -2,16 +2,32 @@ import "@mui/material/styles";
 import "@mui/material/Typography";
 import type { CSSObject } from "@mui/material/styles";
 import { surfaceTokens, type SurfaceTokens } from "./tokens/semantic/surface";
-import { layoutTokens } from "./tokens/semantic/layout";
+import { microSpacing } from "./tokens/semantic/layout";
+
+// Config layout interface extensions
+export interface ThemeLayout {
+  pagePadding: CSSObject;
+  pagePaddingBlock: CSSObject;
+  gridGap: CSSObject;
+  blockGap: CSSObject;
+  sectionGap: CSSObject;
+  cardPadding: CSSObject;
+  formGap: CSSObject;
+  heroPadding: CSSObject;
+  buttonGroupGap: CSSObject;
+  pageInset: CSSObject;
+  microSpacing: typeof microSpacing;
+}
+
+export type ThemeLayoutOptions = Partial<ThemeLayout>;
 
 declare module "@mui/material/styles" {
-  // Config layout interface extensions
   interface Theme {
-    layout: typeof layoutTokens;
+    layout: ThemeLayout;
   }
 
   interface ThemeOptions {
-    layout?: typeof layoutTokens;
+    layout?: ThemeLayoutOptions;
   }
 
   interface Palette {

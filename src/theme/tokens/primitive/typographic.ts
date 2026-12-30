@@ -1,10 +1,9 @@
 /**
  * Primitive Typography Tokens
  */
-
 export const fontFamilies = {
-  jetbrains: "var(--font-jetbrains), monospace",
-  orbitron: "var(--font-orbitron), sans-serif",
+  body: "var(--font-jetbrains), monospace",
+  heading: "var(--font-orbitron), sans-serif",
 } as const;
 
 export const fontSizes = {

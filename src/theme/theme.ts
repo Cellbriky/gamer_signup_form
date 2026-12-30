@@ -1,13 +1,17 @@
 "use client";
 
 import "./origin";
-import { createTheme, type ThemeOptions } from "@mui/material/styles";
+import {
+  createTheme,
+  type CSSObject,
+  type ThemeOptions,
+} from "@mui/material/styles";
 import { breakpoints } from "./tokens/primitive/breakpoints";
 import { fontFamilies } from "./tokens/primitive/typographic";
 import { typographyTokens } from "./tokens/semantic/typography";
 import { surfaceTokens } from "./tokens/semantic/surface";
-import { pagePadding } from "./tokens/semantic/layout";
-import {layoutTokens} from "./tokens/semantic/layout";
+import { layoutTokens } from "./tokens/semantic/layout";
+
 type TypographyVariantStyle = Exclude<
   NonNullable<ThemeOptions["typography"]>,
   (...args: never[]) => unknown
@@ -21,6 +25,43 @@ type TypographyTokenInput = {
   letterSpacing?: string;
   textTransform?: string;
 };
+
+type ResponsiveLayoutInput = Partial<
+  Record<keyof typeof breakpoints, string | number>
+>;
+
+type LayoutCSSProperty =
+  | "padding"
+  | "paddingInline"
+  | "paddingBlock"
+  | "gap"
+  | "rowGap";
+
+/* Deep-merge multiple responsive CSSObjects without overwriting @media keys */
+export function mergeLayout(...styles: CSSObject[]): CSSObject {
+  const merged: Record<string, unknown> = {};
+
+  for (const style of styles) {
+    for (const [key, value] of Object.entries(style)) {
+      if (
+        key.startsWith("@media") &&
+        typeof merged[key] === "object" &&
+        merged[key] !== null &&
+        typeof value === "object" &&
+        value !== null
+      ) {
+        merged[key] = {
+          ...(merged[key] as Record<string, unknown>),
+          ...(value as Record<string, unknown>),
+        };
+      } else {
+        merged[key] = value;
+      }
+    }
+  }
+
+  return merged as CSSObject;
+}
 
 /* Convert semantic typographic tokens into sorted responsive media queries */
 function createResponsiveTypography(
@@ -45,72 +86,6 @@ function createResponsiveTypography(
     ...styles,
   };
 
-  type ResponsiveLayoutValue = string | number;
-
-  type ResponsiveLayoutToken = Partial<
-    Record<keyof typeof breakpoints, ResponsiveLayoutValue>
-  >;
-
-  type LayoutTokenInput = {
-    [key: string]:
-      | ResponsiveLayoutValue
-      | ResponsiveLayoutToken
-      | Record<string, ResponsiveLayoutValue>;
-  };
-
-  /**
-   * Convert semantic layout tokens into responsive media queries.
-   */
-  function createResponsiveLayout(
-    tokens: LayoutTokenInput,
-  ): Record<string, unknown> {
-    const responsiveLayout: Record<string, unknown> = {};
-
-    for (const [property, value] of Object.entries(tokens)) {
-      if (typeof value !== "object" || value === null) {
-        responsiveLayout[property] = value;
-        continue;
-      }
-
-      const baseValue =
-        value.xs ??
-        (value as Record<string, ResponsiveLayoutValue>).mobile ??
-        Object.values(value)[0];
-
-      if (baseValue !== undefined) {
-        responsiveLayout[property] = baseValue;
-      }
-
-      const resolvedBreakpoints = Object.entries(value)
-        .map(([key, layoutValue]) => {
-          const cleanKey =
-            key === "mobile"
-              ? "xs"
-              : key === "tablet"
-                ? "md"
-                : key === "desktop"
-                  ? "lg"
-                  : key;
-
-          const minWidth = breakpoints[cleanKey as keyof typeof breakpoints];
-
-          return { cleanKey, minWidth, value: layoutValue };
-        })
-        .filter((item) => item.cleanKey !== "xs" && item.minWidth !== undefined)
-        .sort((a, b) => a.minWidth - b.minWidth);
-
-      for (const { minWidth, value: layoutValue } of resolvedBreakpoints) {
-        responsiveLayout[`@media (min-width: ${minWidth}px)`] = {
-          ...(responsiveLayout[`@media (min-width: ${minWidth}px)`] as
-            | Record<string, unknown>
-            | undefined),
-          [property]: layoutValue,
-        };
-      }
-    }
-
-    return responsiveLayout;
-  }
   const resolvedBreakpoints = Object.entries(responsiveFontSize)
     .map(([key, size]) => {
       const cleanKey =
@@ -136,6 +111,44 @@ function createResponsiveTypography(
   return responsiveStyles as NonNullable<TypographyVariantStyle>;
 }
 
+/* Convert semantic layout tokens into sorted responsive media queries */
+function createResponsiveLayout(
+  token: ResponsiveLayoutInput,
+  cssProperty: LayoutCSSProperty,
+): CSSObject {
+  const baseValue =
+    token.xs ?? (Object.values(token)[0] as string | number | undefined);
+
+  const responsiveStyles: CSSObject = {
+    [cssProperty]: baseValue,
+  };
+
+  const resolvedBreakpoints = Object.entries(token)
+    .map(([key, value]) => {
+      const minWidth = breakpoints[key as keyof typeof breakpoints];
+      return { key, minWidth, value };
+    })
+    .filter((item) => item.key !== "xs" && item.minWidth !== undefined)
+    .sort((a, b) => a.minWidth - b.minWidth);
+
+  for (const { minWidth, value } of resolvedBreakpoints) {
+    responsiveStyles[`@media (min-width: ${minWidth}px)`] = {
+      [cssProperty]: value,
+    };
+  }
+
+  return responsiveStyles;
+}
+
+const pagePadding = createResponsiveLayout(
+  layoutTokens.pagePadding,
+  "paddingInline",
+);
+const pagePaddingBlock = createResponsiveLayout(
+  layoutTokens.pagePaddingBlock,
+  "paddingBlock",
+);
+
 /**
  * MUI Theme Configuration
  */
@@ -144,18 +157,34 @@ export const theme = createTheme({
   breakpoints: {
     values: breakpoints,
   },
-  layout: layoutTokens,
+  layout: {
+    pagePadding,
+    pagePaddingBlock,
+    pageInset: mergeLayout(pagePadding, pagePaddingBlock),
+    gridGap: createResponsiveLayout(layoutTokens.gridGap, "gap"),
+    blockGap: createResponsiveLayout(layoutTokens.blockGap, "gap"),
+    sectionGap: createResponsiveLayout(layoutTokens.sectionGap, "gap"),
+    cardPadding: createResponsiveLayout(layoutTokens.cardPadding, "padding"),
+    formGap: createResponsiveLayout(layoutTokens.formGap, "rowGap"),
+    heroPadding: createResponsiveLayout(
+      layoutTokens.heroPadding,
+      "padding", // Use "padding" for hero sections to apply both vertical and horizontal padding
+    ),
+    buttonGroupGap: createResponsiveLayout(layoutTokens.buttonGroupGap, "gap"),
+    microSpacing: layoutTokens.microSpacing,
+  },
   components: {
     MuiCssBaseline: {
-      styleOverrides: {
+      styleOverrides: (themeParam) => ({
         body: {
-          backgroundImage: 'url("pattern-backdrop.svg")', // Path from your public folder or external URL
+          backgroundImage: 'url("/pattern-backdrop.svg")',
           backgroundSize: "cover",
-          backgroundPosition: "left ",
+          backgroundPosition: "left",
           backgroundRepeat: "no-repeat",
+          ...themeParam.layout.pageInset,
           // backgroundAttachment: "fixed", // Optional: keeps image fixed while scrolling
         },
-      },
+      }),
     },
   },
   palette: {
@@ -210,40 +239,40 @@ export const theme = createTheme({
     surface: surfaceTokens,
   },
   typography: {
-    fontFamily: fontFamilies.jetbrains,
+    fontFamily: fontFamilies.body,
     displayXL: createResponsiveTypography(
       typographyTokens.displayXL,
-      fontFamilies.orbitron,
+      fontFamilies.heading,
     ),
     display: createResponsiveTypography(
       typographyTokens.display,
-      fontFamilies.orbitron,
+      fontFamilies.heading,
     ),
-    h1: createResponsiveTypography(typographyTokens.h1, fontFamilies.orbitron),
-    h2: createResponsiveTypography(typographyTokens.h2, fontFamilies.orbitron),
-    h3: createResponsiveTypography(typographyTokens.h3, fontFamilies.jetbrains),
-    h4: createResponsiveTypography(typographyTokens.h4, fontFamilies.jetbrains),
-    h5: createResponsiveTypography(typographyTokens.h5, fontFamilies.jetbrains),
-    h6: createResponsiveTypography(typographyTokens.h6, fontFamilies.jetbrains),
+    h1: createResponsiveTypography(typographyTokens.h1, fontFamilies.heading),
+    h2: createResponsiveTypography(typographyTokens.h2, fontFamilies.heading),
+    h3: createResponsiveTypography(typographyTokens.h3, fontFamilies.body),
+    h4: createResponsiveTypography(typographyTokens.h4, fontFamilies.body),
+    h5: createResponsiveTypography(typographyTokens.h5, fontFamilies.body),
+    h6: createResponsiveTypography(typographyTokens.h6, fontFamilies.body),
     bodyLarge: createResponsiveTypography(
       typographyTokens.bodyLarge,
-      fontFamilies.jetbrains,
+      fontFamilies.body,
     ),
     body: createResponsiveTypography(
       typographyTokens.body,
-      fontFamilies.jetbrains,
+      fontFamilies.body,
     ),
     bodySmall: createResponsiveTypography(
       typographyTokens.bodySmall,
-      fontFamilies.jetbrains,
+      fontFamilies.body,
     ),
     caption: createResponsiveTypography(
       typographyTokens.caption,
-      fontFamilies.jetbrains,
+      fontFamilies.body,
     ),
     overline: createResponsiveTypography(
       typographyTokens.overline,
-      fontFamilies.jetbrains,
+      fontFamilies.body,
     ),
   },
 });

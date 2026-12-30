@@ -13,7 +13,6 @@ export const StyledForm = styled("form")(({ theme }) => ({
   border: `1px solid ${theme.palette.divider}`,
   maxWidth: "100%",
   boxSizing: "border-box",
-  margin: theme.layout.pagePadding.xs, // 16px (equivalent to Tailwind m-4)
 }));
 
 export const StyledFieldWrapper = styled("div")(({ theme }) => ({
@@ -26,9 +25,9 @@ export const StyledFieldWrapper = styled("div")(({ theme }) => ({
 
 export const StyledLabel = styled("label")(({ theme }) => ({
   ...theme.typography.caption, // 12px (equivalent to Tailwind text-xs)
-  color: theme.palette.text.secondary,
+  color: inputTokens.label.color,
   fontWeight: 400,
-  letterSpacing: "0.2em",
+  letterSpacing: "0.1em",
   textTransform: "uppercase",
     /* Terminal '>' prefix shown in design */
     "&::before": {
@@ -48,11 +47,9 @@ export const StyledHelperText = styled("span")(({ theme }) => ({
 })); */
 export const StyledHelperText = styled("span")(({ theme }) => ({
   display: "block",
-  fontFamily: theme.typography.fontFamily,
-  fontSize: inputTokens.helperText.fontSize,
-  lineHeight: inputTokens.helperText.lineHeight,
+  ...theme.typography.caption, 
   color: inputTokens.helperText.color,
-  marginTop: inputTokens.helperText.marginTop,
+  marginTop: theme.spacing(0), 
   fontWeight: 400,
 }));
 export const StyledErrorText = styled("p")(({ theme }) => ({

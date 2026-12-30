@@ -17,6 +17,19 @@ import {spacing} from "../primitive/spacing";
  * Horizontal spacing between the viewport
  * and the main page content.
  */
+/**
+ * Outer Page Block Padding
+ *
+ * Vertical spacing between the top/bottom viewport edges
+ * (or global header/footer) and main page content.
+ */
+export const pagePaddingBlock = {
+  xs: spacing[6],  // 24px (vs 16px inline — ensures clear separation from mobile headers)
+  sm: spacing[8],  // 32px (vs 24px inline)
+  md: spacing[8],  // 32px (vs 32px inline)
+  lg: spacing[10], // 40px (vs 48px inline)
+  xl: spacing[12], // 48px (vs 64px inline)
+} as const;
 export const pagePadding = {
   xs: spacing[4], // 16px
   sm: spacing[6], // 24px
@@ -131,6 +144,7 @@ export const layoutTokens = {
   heroPadding,
   microSpacing,
   buttonGroupGap,
+  pagePaddingBlock,
 } as const;
 
 /**

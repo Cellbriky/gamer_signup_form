@@ -26,7 +26,7 @@ export interface SemanticTypographyToken {
 }
 
 export const displayXL = {
-  fontFamily: fontFamilies.orbitron,
+  fontFamily: fontFamilies.heading,
   fontSize: { xs: "2.5rem", md: "3rem", lg: "3.5rem", xl: "4rem" },
   fontWeight: fontWeights.extrabold,
   lineHeight: lineHeights.displayXL,
@@ -34,7 +34,7 @@ export const displayXL = {
 } as const satisfies SemanticTypographyToken;
 
 export const display = {
-  fontFamily: fontFamilies.orbitron,
+  fontFamily: fontFamilies.heading,
   fontSize: { xs: "2.25rem", md: "3rem", lg: "3.5rem" },
   fontWeight: fontWeights.extrabold,
   lineHeight: lineHeights.display,
@@ -42,7 +42,7 @@ export const display = {
 } as const satisfies SemanticTypographyToken;
 
 export const h1 = {
-  fontFamily: fontFamilies.orbitron,
+  fontFamily: fontFamilies.heading,
   fontSize: { xs: "2rem", md: "2.5rem", lg: "3rem" },
   fontWeight: fontWeights.extrabold,
   lineHeight: lineHeights.h1,
@@ -50,7 +50,7 @@ export const h1 = {
 } as const satisfies SemanticTypographyToken;
 
 export const h2 = {
-  fontFamily: fontFamilies.orbitron,
+  fontFamily: fontFamilies.heading,
   fontSize: { xs: "1.75rem", md: "2rem", lg: "2.25rem" },
   fontWeight: fontWeights.extrabold,
   lineHeight: lineHeights.h2,
@@ -58,7 +58,7 @@ export const h2 = {
 } as const satisfies SemanticTypographyToken;
 
 export const h3 = {
-  fontFamily: fontFamilies.jetbrains,
+  fontFamily: fontFamilies.body,
   fontSize: { xs: "1.5rem", md: "1.75rem", lg: "1.875rem" },
   fontWeight: fontWeights.bold,
   lineHeight: lineHeights.h3,
@@ -66,56 +66,56 @@ export const h3 = {
 } as const satisfies SemanticTypographyToken;
 
 export const h4 = {
-  fontFamily: fontFamilies.jetbrains,
+  fontFamily: fontFamilies.body,
   fontSize: { xs: "1.25rem", lg: "1.5rem" },
   fontWeight: fontWeights.bold,
   lineHeight: lineHeights.h4,
 } as const satisfies SemanticTypographyToken;
 
 export const h5 = {
-  fontFamily: fontFamilies.jetbrains,
+  fontFamily: fontFamilies.body,
   fontSize: { xs: "1.125rem", lg: "1.25rem" },
   fontWeight: fontWeights.bold,
   lineHeight: lineHeights.h5,
 } as const satisfies SemanticTypographyToken;
 
 export const h6 = {
-  fontFamily: fontFamilies.jetbrains,
+  fontFamily: fontFamilies.body,
   fontSize: { xs: "1rem", lg: "1.125rem" },
   fontWeight: fontWeights.bold,
   lineHeight: lineHeights.h6,
 } as const satisfies SemanticTypographyToken;
 
 export const bodyLarge = {
-  fontFamily: fontFamilies.jetbrains,
+  fontFamily: fontFamilies.body,
   fontSize: { xs: "1.0625rem", md: "1.125rem" },
   fontWeight: fontWeights.regular,
   lineHeight: lineHeights.bodyLarge,
 } as const satisfies SemanticTypographyToken;
 
 export const body = {
-  fontFamily: fontFamilies.jetbrains,
+  fontFamily: fontFamilies.body,
   fontSize: { xs: "0.9375rem", md: "1rem" },
   fontWeight: fontWeights.regular,
   lineHeight: lineHeights.body,
 } as const satisfies SemanticTypographyToken;
 
 export const bodySmall = {
-  fontFamily: fontFamilies.jetbrains,
+  fontFamily: fontFamilies.body,
   fontSize: { xs: "0.875rem" },
   fontWeight: fontWeights.regular,
   lineHeight: lineHeights.bodySmall,
 } as const satisfies SemanticTypographyToken;
 
 export const caption = {
-  fontFamily: fontFamilies.jetbrains,
+  fontFamily: fontFamilies.body,
   fontSize: { xs: "0.75rem" },
   fontWeight: fontWeights.regular,
   lineHeight: lineHeights.caption,
 } as const satisfies SemanticTypographyToken;
 
 export const overline = {
-  fontFamily: fontFamilies.jetbrains,
+  fontFamily: fontFamilies.body,
   fontSize: { xs: "0.6875rem", xl: "0.75rem" },
   fontWeight: fontWeights.bold,
   lineHeight: lineHeights.overline,

@@ -1,11 +1,11 @@
-
 @import "tailwindcss";
-@theme inline{
-/*Map to tailwind utilitites: font-jetbrains & font-orbitron */
---font-jetbrains: var(--font-jetbrains), monospace;
---font-orbitron: var(--font-orbitron), sans-serif;
 
-/* override Tailwind default  font-sans and font-mono*/
---font-sans: var(--font-orbitron);
---font-mono: var(--font-jetbrains);
+@theme inline {
+  /* Map to Tailwind utilities: font-jetbrains & font-orbitron */
+  --font-jetbrains: var(--font-jetbrains-next), monospace;
+  --font-orbitron: var(--font-orbitron-next), sans-serif;
+
+  /* Override Tailwind default font-sans and font-mono */
+  --font-sans: var(--font-orbitron-next), sans-serif;
+  --font-mono: var(--font-jetbrains-next), monospace;
 }
