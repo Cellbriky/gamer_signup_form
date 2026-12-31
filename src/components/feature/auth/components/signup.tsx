@@ -1,6 +1,16 @@
 "use client";
 import * as React from "react";
-import {HeroText} from "@/src/app/globalStyle";
+import {Box} from "@mui/material";
+import {
+  MobileNav,
+  MobileLogo,
+  MobileHeroText,
+  MobileHeroText2,
+  MobileParagraph,
+  Line,
+  UserText,
+  UserName,
+} from "@/src/app/globalStyle";
 import { useBreakpoints } from "@/src/hooks/breakpoints";
 import { Typography } from "@mui/material";
 import { Form, FormField } from "@/src/components/shared/ui/form";
@@ -11,21 +21,53 @@ const SignUp = () => {
   return (
     <div>
       <div className="sectionOne">
-        <nav>
-          {isMobile && (
-            <>
-              <HeroText >
-                JOIN THE <br /> NEXUS
-              </HeroText>
-              <p>INITIALIZE YOUR NEONCORE IDENTITY</p>
-            </>
-          )}
+        {isMobile && (
+          <>
+            <MobileNav>
+              <MobileLogo src="/logo.svg" alt="Logo" />
+            </MobileNav>
+            <MobileHeroText>JOIN THE</MobileHeroText>
+            <MobileHeroText2>NEXUS</MobileHeroText2>
+            <MobileParagraph>
+              {" "}
+              initiatize your Nexocode identity
+            </MobileParagraph>
+            <Line />
 
-          {isDesktop && <Typography variant="h1">Desktop Feature</Typography>}
-        </nav>
+            <Box
+              sx={{
+                marginTop: "6px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <UserText>Operator ID</UserText>
+              <UserName>NexoRider</UserName>
+            </Box>
+          </>
+        )}
+
+        {isDesktop && <Typography variant="h1">Desktop Feature</Typography>}
       </div>
       <div className="sectionTwo">
         <Form>
+          <Box>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                marginBottom:"8px",
+              }}
+            >
+              <UserName>NEW OPERATOR</UserName>
+              <UserText>ALL REQUIRED</UserText>
+            </Box>
+
+            <Line />
+          </Box>
+
           <FormField
             label="callsign"
             htmlFor="callsign"

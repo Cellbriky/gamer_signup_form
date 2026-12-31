@@ -112,6 +112,7 @@ export const caption = {
   fontSize: { xs: "0.75rem" },
   fontWeight: fontWeights.regular,
   lineHeight: lineHeights.caption,
+  letterSpacing: "0.1em",
 } as const satisfies SemanticTypographyToken;
 
 export const overline = {
